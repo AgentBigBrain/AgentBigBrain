@@ -1,1 +1,8 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Tedd for Claude Code and Codex
+    url: https://github.com/AgentBigBrain/Tedd/issues
+    about: Ask questions or report problems with the Tedd memory plugin.
+  - name: AgentBigBrain runtime questions
+    url: https://github.com/AgentBigBrain/AgentBigBrain/discussions
+    about: Ask for help or discuss a proposed change to the experimental runtime.

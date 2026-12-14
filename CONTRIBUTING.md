@@ -1,6 +1,11 @@
 # Contributing to AgentBigBrain
 
-Thank you for your interest in contributing! This guide will help you get started.
+Our main development focus is [Tedd](https://github.com/AgentBigBrain/Tedd), the local memory
+plugin for Claude Code and Codex. Please take Tedd changes and questions to that repository.
+
+AgentBigBrain remains open for runtime fixes, tests, and documentation. Before building a new
+runtime feature, [discuss your use case](https://github.com/AgentBigBrain/AgentBigBrain/discussions)
+with the maintainers so you can agree on scope and review availability.
 
 > **⚠️ Security issues:** Do not open public issues for vulnerabilities. See [SECURITY.md](SECURITY.md) for private reporting channels.
 
@@ -110,7 +115,8 @@ test(governors): add supermajority threshold boundary tests
 
 ### 🐛 Bug Reports
 
-Open a [GitHub issue](https://github.com/AgentBigBrain/AgentBigBrain/issues/new) with:
+Use the [runtime bug form](https://github.com/AgentBigBrain/AgentBigBrain/issues/new?template=bug_report.yml).
+Include the following details.
 
 - Clear title describing the problem
 - Exact commands executed and their output
@@ -123,7 +129,8 @@ Open a [GitHub issue](https://github.com/AgentBigBrain/AgentBigBrain/issues/new)
 
 ### 💡 Feature Requests
 
-Open a [GitHub issue](https://github.com/AgentBigBrain/AgentBigBrain/issues/new) with:
+Use the [runtime feature form](https://github.com/AgentBigBrain/AgentBigBrain/issues/new?template=feature_request.yml)
+to describe the proposed change.
 
 - Problem statement — what are you trying to solve?
 - Proposed behavior

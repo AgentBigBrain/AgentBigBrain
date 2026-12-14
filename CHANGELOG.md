@@ -11,6 +11,8 @@ stay aligned with `package.json`.
 
 ### Changed
 
+- Point Claude Code and Codex users to Tedd for local project memory. Clarify support for
+  the separate AgentBigBrain runtime and how to check interrupted actions when receipts are missing.
 - Added a typed principal, subject, and access boundary across memory, Source Recall, learning,
   workspace/resource control, projection review actions, and evidence surfaces so display names,
   usernames, prompt text, source refs, graph refs, and approval-looking text cannot prove owner

@@ -1,7 +1,9 @@
 # AgentBigBrain Docs
 
-This directory is the public documentation map for AgentBigBrain. Start here when you want the
-shortest path from the product idea to the operator details.
+**Looking for project memory for Claude Code or Codex?** Start with
+[Tedd](https://github.com/AgentBigBrain/Tedd), our main development focus.
+
+These guides cover the separate AgentBigBrain runtime, including its own memory system.
 
 ## Start here
 

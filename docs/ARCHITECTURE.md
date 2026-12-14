@@ -160,7 +160,7 @@ The runtime flow is:
 3. Load state, continuity, and memory context needed for planning.
 4. Build a plan through `PlannerOrgan`.
 5. Run each action through `TaskRunner`.
-6. Persist governance outcomes and approved-action receipts.
+6. Record governance outcomes and attempt to persist approved-action receipts.
 7. Run reflection and update learning stores.
 8. Return a result that describes what actually happened, not what the model hoped happened.
 
@@ -181,6 +181,12 @@ Within `TaskRunner`, the order of checks is intentionally strict:
 9. governance log and execution receipt writes
 
 That order is part of the architecture. Later layers do not override earlier deterministic blocks.
+
+An action can complete before its receipt is saved. The [receipt writer](../src/core/orchestration/taskRunnerPersistence.ts)
+logs a failed write without undoing the action. The [receipt store](../src/core/executionReceipts.ts)
+retains up to 10,000 records. Chain verification checks the records present and can report a
+mismatch when the oldest retained record refers to a discarded predecessor. Check the destination
+to resolve an uncertain outcome before retrying.
 
 ## Main control planes
 

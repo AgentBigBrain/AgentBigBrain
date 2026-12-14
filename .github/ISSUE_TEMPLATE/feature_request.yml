@@ -1,5 +1,5 @@
-name: Feature request
-description: Propose a feature or improvement
+name: AgentBigBrain runtime feature
+description: Describe a runtime use case for discussion. Please request Tedd features in the Tedd repository.
 title: "[Feature]: "
 labels:
   - enhancement

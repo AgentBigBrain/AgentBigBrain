@@ -1,5 +1,5 @@
-name: Bug report
-description: Report a reproducible bug
+name: AgentBigBrain runtime bug
+description: Report a reproducible runtime bug. Please report Tedd bugs in the Tedd repository.
 title: "[Bug]: "
 labels:
   - bug

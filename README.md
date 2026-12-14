@@ -1,26 +1,24 @@
 # AgentBigBrain
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/AgentBigBrain/AgentBigBrain)
+> **[Tedd](https://github.com/AgentBigBrain/Tedd) is our main development focus.**
+> If you want Claude Code and Codex to remember your projects, decisions, and unfinished work
+> across sessions, start with Tedd. It runs locally and works without the AgentBigBrain runtime.
+>
+> [Set up Tedd for Claude Code](https://github.com/AgentBigBrain/Tedd/blob/main/docs/CLAUDE_CODE_SETUP.md) ·
+> [Install Tedd for Codex](https://github.com/AgentBigBrain/Tedd#install)
+
 [![CI](https://github.com/AgentBigBrain/AgentBigBrain/actions/workflows/ci.yml/badge.svg)](https://github.com/AgentBigBrain/AgentBigBrain/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](./LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue)](./tsconfig.json)
-[![Runtime deps](https://img.shields.io/badge/runtime_deps-2-brightgreen)](./package.json)
 
-Governance-first TypeScript AI agent runtime for semantic routing, governed execution, durable
-memory, reusable skills, browser/process work, and receipt-backed automation.
+AgentBigBrain is our experimental TypeScript runtime for exploring how AI agents request
+permission, execute actions, and verify results. This repository remains open for people who
+use, study, or contribute to the runtime. See [Support](./SUPPORT.md) for help and
+[Contributing](./CONTRIBUTING.md) before proposing changes.
 
-AgentBigBrain is an open-source AI agent runtime for builders who want assistants that can do real
-work without turning every decision into a prompt. Models interpret and propose. Typed contracts
-decide authority. Deterministic runtime policy enforces safety. Receipts prove what happened.
+## Explore the runtime
 
-It is designed for governed AI automation across CLI runs, bounded autonomous loops, Telegram and
-Discord assistant interfaces, HTTP federation, local browser and process verification, durable
-memory, Markdown skill-guided generation, Obsidian-readable AI memory projection, and multiple model
-backends under one control model.
-
-Start here:
-
-- [Docs index](./docs/README.md)
+- [Docs index](./docs/README.md) · [Ask DeepWiki about AgentBigBrain](https://deepwiki.com/AgentBigBrain/AgentBigBrain)
 - [Setup and environment wiring](./docs/SETUP.md)
 - [Short architecture overview](./docs/ARCHITECTURE_OVERVIEW.md)
 - [Architecture reference](./docs/ARCHITECTURE.md)
@@ -30,14 +28,10 @@ Start here:
 
 ## Why AgentBigBrain exists
 
-Most agent systems are good at proposing work. Fewer are good at proving that the work was safe,
-allowed, and actually executed. AgentBigBrain is built around that gap.
-
-The model stays flexible. The runtime stays strict.
-
-AgentBigBrain is not a chatbot wrapper and it is not a loose shell around a model. It is a
-governed AI agent runtime that can carry context across conversations, use reusable skills, work
-with files and browsers, and produce reviewable evidence for risky or important actions.
+When an agent takes an action, users need to know what they authorized, what the agent attempted,
+and how to check the result. Models propose actions, and runtime rules decide which actions can
+proceed. The runtime supports CLI tasks, Telegram and Discord conversations, browser and process
+checks, and work delegated over HTTP.
 
 ## What makes it different
 
@@ -45,8 +39,8 @@ with files and browsers, and produce reviewable evidence for risky or important 
   candidates, or clarification state; it does not become permission by itself.
 - **Governed tool execution**: file, shell, network, browser, process, skill, and memory actions
   pass through deterministic constraints and governance.
-- **Receipt-backed truth**: final answers should be backed by execution receipts, browser/process
-  evidence, policy reason codes, or memory provenance.
+- **Execution evidence** includes action receipts, browser and process observations, policy
+  decisions, and the sources of remembered facts.
 - **Durable memory with source policy**: profile memory, episodic memory, semantic memory, and
   workflow learning are separated by authority and purpose.
 - **Skill-guided generation**: reusable Markdown skills guide the model without granting side
@@ -216,10 +210,11 @@ The runtime path is ordered on purpose:
 5. A verification gate can block `respond` if the runtime does not have enough proof to claim the
    task is done.
 6. Approved work executes through the executor or a governed runtime action.
-7. Governance outcomes and execution receipts are written as durable evidence, including connector
-   receipts for approved external writes.
+7. The runtime records governance outcomes and attempts to save receipts for approved actions.
 
-That order is part of the runtime contract.
+Receipt writes can fail, and older records can fall outside the retained history. A missing receipt
+does not establish that an action failed. Check the destination before repeating an interrupted
+action or relying on its result.
 
 ## Skill-guided generation
 
@@ -287,6 +282,10 @@ BRAIN_LOCAL_INTENT_MODEL_NAME=gemma4:latest
 ```
 
 ## Memory and continuity
+
+For local project memory in Claude Code or Codex, use [Tedd](https://github.com/AgentBigBrain/Tedd).
+Tedd has its own setup and storage. Installing it does not migrate an existing AgentBigBrain
+memory store.
 
 AgentBigBrain uses separate memory systems with different jobs instead of pushing everything into
 one growing prompt.
