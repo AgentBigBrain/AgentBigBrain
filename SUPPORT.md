@@ -1,11 +1,18 @@
 # Support
 
+[Tedd](https://github.com/AgentBigBrain/Tedd) is our main development focus. For local project
+memory, see the setup guides for [Claude Code](https://github.com/AgentBigBrain/Tedd/blob/main/docs/CLAUDE_CODE_SETUP.md)
+and [Codex](https://github.com/AgentBigBrain/Tedd#install). Use [Tedd issues](https://github.com/AgentBigBrain/Tedd/issues)
+for plugin questions and bugs.
+
+The channels below cover the experimental AgentBigBrain runtime. We provide support on a
+best-effort basis. Please discuss larger changes before starting work on them.
+
 ## Getting Help
 
 ### 💬 Questions & Usage Help
 
-- **Preferred:** [GitHub Discussions](https://github.com/AgentBigBrain/AgentBigBrain/discussions) (if enabled)
-- **Alternative:** Open a [GitHub issue](https://github.com/AgentBigBrain/AgentBigBrain/issues/new) with the `[Question]` prefix
+Ask about the runtime in [GitHub Discussions](https://github.com/AgentBigBrain/AgentBigBrain/discussions).
 
 When asking questions, include:
 
@@ -17,11 +24,13 @@ When asking questions, include:
 
 ### 🐛 Bug Reports
 
-Open a [GitHub issue](https://github.com/AgentBigBrain/AgentBigBrain/issues/new) with the `[Bug]` prefix. See [CONTRIBUTING.md](CONTRIBUTING.md#-bug-reports) for what to include.
+Use the [runtime bug report form](https://github.com/AgentBigBrain/AgentBigBrain/issues/new?template=bug_report.yml).
+See [CONTRIBUTING.md](CONTRIBUTING.md#-bug-reports) for what to include.
 
 ### 💡 Feature Requests
 
-Open a [GitHub issue](https://github.com/AgentBigBrain/AgentBigBrain/issues/new) with the `[Feature]` prefix. See [CONTRIBUTING.md](CONTRIBUTING.md#-feature-requests) for what to include.
+Describe the runtime workflow you need in a [feature request](https://github.com/AgentBigBrain/AgentBigBrain/issues/new?template=feature_request.yml).
+Filing a request does not put it on the development roadmap.
 
 ### 🔒 Security Issues
 
@@ -36,7 +45,7 @@ Open a [GitHub issue](https://github.com/AgentBigBrain/AgentBigBrain/issues/new)
 | Feature requests | Best effort |
 | Questions | Best effort |
 
-All support is provided on a best-effort basis by maintainers and community volunteers.
+These are response targets. Timing depends on maintainer availability.
 
 ## Resources
 

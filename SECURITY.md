@@ -2,9 +2,12 @@
 
 ## Supported Versions
 
+This policy covers the experimental AgentBigBrain runtime. For reports about the memory
+plugin, follow [Tedd's security policy](https://github.com/AgentBigBrain/Tedd/blob/main/SECURITY.md).
+
 | Version | Supported |
 |---|---|
-| `main` (latest) | ✅ Active |
+| `main` (latest) | ✅ Current branch for security fixes |
 | `0.1.x` | ✅ Best effort |
 | `< 0.1.0` | ❌ No |
 
@@ -58,7 +61,8 @@ AgentBigBrain is designed with security as a first-class concern:
 
 - **Hard constraints** run before governance — deterministic safety checks that cannot be bypassed by the LLM
 - **Governor council** provides multi-dimensional policy evaluation with fail-closed defaults
-- **Execution receipts** create a tamper-evident audit trail for every approved action
+- **Execution receipts** link recorded actions by hash. A receipt write can fail after execution,
+  and retention limits apply. Verify the external result independently before retrying.
 - **Sandbox enforcement** restricts file access, shell execution, and network egress by policy
 - **Probing detection** monitors memory access patterns for extraction attacks
 
