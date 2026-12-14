@@ -5866,7 +5866,9 @@ test("conversation manager reuses global relationship truth across conversations
   }
 });
 
-test("conversation manager keeps repeated read-only relationship recall stable without mutating canonical memory", async () => {
+test("conversation manager keeps repeated read-only relationship recall stable without mutating canonical memory", async (t) => {
+  // Keep the facts fresh while advancing the clock between reads to expose timestamp drift.
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-03-27T16:31:00.000Z") });
   const tempDir = await mkdtemp(path.join(os.tmpdir(), "agentbigbrain-conversation-relationship-read-stability-"));
   const store = new InterfaceSessionStore(path.join(tempDir, "sessions.json"));
   const profileMemoryPath = path.join(tempDir, "profile_memory.secure.json");
@@ -5973,6 +5975,7 @@ test("conversation manager keeps repeated read-only relationship recall stable w
     });
     const bytesBefore = await readFile(profileMemoryPath);
 
+    t.mock.timers.tick(15_000);
     const firstReply = await manager.handleMessage(
       buildMessageAt("What about Milo and Lumen?", "2026-03-27T16:31:15.000Z"),
       async () => {
@@ -5980,6 +5983,7 @@ test("conversation manager keeps repeated read-only relationship recall stable w
       },
       async () => {}
     );
+    t.mock.timers.tick(15_000);
     const secondReply = await manager.handleMessage(
       buildMessageAt("What about Milo and Lumen?", "2026-03-27T16:31:30.000Z"),
       async () => {

@@ -23151,7 +23151,8 @@ test("relationship-aware temporal nudging role taxonomy updates behavior after c
   });
 });
 
-test("profile memory load canonicalizes retained flat-fact timestamps and repairs malformed fact lifecycle boundaries", async () => {
+test("profile memory load canonicalizes retained flat-fact timestamps and repairs malformed fact lifecycle boundaries", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-04-04T23:30:00.000Z") });
   await withProfileStore(async (store, filePath) => {
     const encryptionKey = Buffer.alloc(32, 7);
     const emptyState = createEmptyProfileMemoryState();
@@ -23294,7 +23295,8 @@ test("profile memory load canonicalizes retained flat-fact ids and drops blank i
   });
 });
 
-test("profile memory load dedupes retained flat facts by canonical fact id", async () => {
+test("profile memory load dedupes retained flat facts by canonical fact id", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-04-05T00:03:00.000Z") });
   await withProfileStore(async (store, filePath) => {
     const encryptionKey = Buffer.alloc(32, 7);
     const emptyState = createEmptyProfileMemoryState();
@@ -23348,7 +23350,8 @@ test("profile memory load dedupes retained flat facts by canonical fact id", asy
   });
 });
 
-test("profile memory load repairs semantic-duplicate retained active facts with different ids", async () => {
+test("profile memory load repairs semantic-duplicate retained active facts with different ids", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-04-05T00:14:00.000Z") });
   await withProfileStore(async (store, filePath) => {
     const encryptionKey = Buffer.alloc(32, 7);
     const emptyState = createEmptyProfileMemoryState();
@@ -23479,7 +23482,8 @@ test("profile memory load repairs replace-family retained active fact conflicts 
   });
 });
 
-test("profile memory load repairs preserve-prior retained active fact conflicts with multiple confirmed winners", async () => {
+test("profile memory load repairs preserve-prior retained active fact conflicts with multiple confirmed winners", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-04-05T00:30:00.000Z") });
   await withProfileStore(async (store, filePath) => {
     const encryptionKey = Buffer.alloc(32, 7);
     const emptyState = createEmptyProfileMemoryState();
@@ -24090,7 +24094,8 @@ test("profile memory load canonicalizes retained mutation audit enums before kee
   });
 });
 
-test("profile memory load canonicalizes retained flat-fact status strings and drops unknown statuses", async () => {
+test("profile memory load canonicalizes retained flat-fact status strings and drops unknown statuses", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-04-04T23:50:00.000Z") });
   await withProfileStore(async (store, filePath) => {
     const encryptionKey = Buffer.alloc(32, 7);
     const emptyState = createEmptyProfileMemoryState();
